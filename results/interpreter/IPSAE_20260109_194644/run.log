@@ -1,0 +1,14 @@
+Interpreter run_id: IPSAE_20260109_194644
+Repo: /Users/avinier/UpsurgeLabs/open-bio-project1/workspaces/IPSAE
+Modal config: /Users/avinier/UpsurgeLabs/open-bio-project1/workspaces/IPSAE/fixmyrepo/IPSAE_modal_config.json
+Success: True
+Attempts: 4
+Duration: 383.3s
+
+Last error: None
+Not fixable reason: None
+
+Usage:
+  Input tokens: 59
+  Output tokens: 6171
+  Total cost: $0.6754

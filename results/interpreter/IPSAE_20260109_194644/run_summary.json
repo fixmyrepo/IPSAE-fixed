@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "attempts": 4,
+  "session_log_path": "results/interpreter/IPSAE_20260109_194644/session.jsonl",
+  "last_error": null,
+  "not_fixable_reason": null,
+  "usage": {
+    "input_tokens": 59,
+    "output_tokens": 6171,
+    "cache_creation_input_tokens": 47338,
+    "cache_read_input_tokens": 1054430,
+    "total_cost_usd": 0.67538935,
+    "num_turns": 28,
+    "model_usage": {}
+  },
+  "duration_seconds": 383.271168,
+  "run_id": "IPSAE_20260109_194644",
+  "repo_path": "/Users/avinier/UpsurgeLabs/open-bio-project1/workspaces/IPSAE",
+  "modal_config_path": "/Users/avinier/UpsurgeLabs/open-bio-project1/workspaces/IPSAE/fixmyrepo/IPSAE_modal_config.json"
+}

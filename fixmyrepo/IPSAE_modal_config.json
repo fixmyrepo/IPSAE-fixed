@@ -1,0 +1,141 @@
+{
+  "prediction_cmd": "python ipsae.py {pae_file} {structure_file} {pae_cutoff} {dist_cutoff}",
+  "conda_env_name": null,
+  "inputs": [
+    {
+      "name": "pae_file",
+      "flag": "",
+      "description": "PAE file from AlphaFold2 (.json), AlphaFold3 (.json), or Boltz (.npz)",
+      "extension": ".json",
+      "required": true,
+      "remote_path": "/root/pae_file.json",
+      "input_type": "file",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "structure_file",
+      "flag": "",
+      "description": "Structure file in PDB (.pdb) or mmCIF (.cif) format",
+      "extension": ".cif",
+      "required": true,
+      "remote_path": "/root/structure_file.cif",
+      "input_type": "file",
+      "default": null,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "pae_cutoff",
+      "flag": "",
+      "description": "PAE cutoff value (typically 10 or 15)",
+      "extension": "",
+      "required": true,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 15,
+      "is_output": false,
+      "source": "local"
+    },
+    {
+      "name": "dist_cutoff",
+      "flag": "",
+      "description": "Distance cutoff for CA-CA contacts in Angstroms (typically 10 or 15)",
+      "extension": "",
+      "required": true,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 15,
+      "is_output": false,
+      "source": "local"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "chain_scores",
+      "description": "Chain-chain ipSAE scores and metrics",
+      "extension": ".txt",
+      "remote_path": "/root/*_*.txt",
+      "enable_flag": "",
+      "output_type": "file"
+    },
+    {
+      "name": "residue_scores",
+      "description": "By-residue ipSAE scores",
+      "extension": ".txt",
+      "remote_path": "/root/*_*_byres.txt",
+      "enable_flag": "",
+      "output_type": "file"
+    },
+    {
+      "name": "pymol_script",
+      "description": "PyMOL visualization script",
+      "extension": ".pml",
+      "remote_path": "/root/*_*.pml",
+      "enable_flag": "",
+      "output_type": "file"
+    }
+  ],
+  "checkpoint_url": null,
+  "checkpoint_names": null,
+  "default_checkpoint": null,
+  "example_inputs": {
+    "pae_file": "Example/fold_aurka_0_tpx2_0_full_data_0.json",
+    "structure_file": "Example/fold_aurka_0_tpx2_0_model_0.cif",
+    "pae_cutoff": 10,
+    "dist_cutoff": 10
+  },
+  "sync_patterns": [
+    "**/*.py",
+    "*.yaml",
+    "*.toml",
+    "Example/**/*"
+  ],
+  "setup_method": "pip_install",
+  "docker_image": null,
+  "docker_working_dir": null,
+  "conda_packages": [],
+  "pip_packages": [],
+  "conda_channels": null,
+  "conda_protected": [],
+  "foundation_packages": [],
+  "stable_packages": [
+    "numpy"
+  ],
+  "runtime_packages": [],
+  "gpu_required": false,
+  "gpu_type": null,
+  "setup_script": null,
+  "environment_file": null,
+  "repo_install_cmd": null,
+  "checkpoint_download_cmd": null,
+  "special_pip_commands": [],
+  "redirect_repo": null,
+  "script_path": null,
+  "execution_strategy": "Perfect! I have all the information I need from the README. This is a simple Python script tool with minimal setup requirements. Let me write the execution strategy:\n\n```\nSTRATEGY: IPSAE\n\nSUMMARY: Scoring function for interprotein interactions in AlphaFold2/3 and Boltz1\n\nSETUP FLOW:\n1. Download ipsae.py script - no installation needed\n2. Install numpy - pip install numpy\n\nENV ACTIVATION: none required\n\nPREDICTION PATTERN: python ipsae.py <structure_file> <pdb_or_cif_file> <pae_cutoff> <dist_cutoff>\n\nFormat varies by tool:\n- AlphaFold2: python ipsae.py <json_file> <pdb_file> <pae_cutoff> <dist_cutoff>\n- AlphaFold3: python ipsae.py <json_file> <cif_file> <pae_cutoff> <dist_cutoff>\n- Boltz1: python ipsae.py <pae_npz_file> <cif_file> <pae_cutoff> <dist_cutoff>\n\nSPECIAL CONSIDERATIONS:\n- Tool accepts different input formats: AF2 uses JSON+PDB, AF3 uses JSON+CIF, Boltz1 uses NPZ+CIF\n- Two cutoff parameters required: PAE cutoff and distance cutoff for CA-CA contacts\n- Outputs two files: chain-chain score file and by-residue score file\n- Typical PAE cutoffs: 10-15 Angstroms; typical distance cutoffs: 10-15 Angstroms\n\nWORKING DIR: repo root\n\nGITHUB DEPENDENCIES: none\n```",
+  "_fallbacks": {
+    "fallbacks_used": [
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "fields_defaulted: These fields were not found by analysis and defaulted: script_path"
+    ]
+  },
+  "_fallback_info": {
+    "fallbacks_used": [
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "fields_defaulted: These fields were not found by analysis and defaulted: script_path"
+    ]
+  },
+  "_validation": {
+    "errors": [],
+    "warnings": [
+      "example_inputs.pae_file: File exists but not covered by sync_patterns: Example/fold_aurka_0_tpx2_0_full_data_0.json",
+      "example_inputs.structure_file: File exists but not covered by sync_patterns: Example/fold_aurka_0_tpx2_0_model_0.cif"
+    ],
+    "auto_fixed": true
+  }
+}
